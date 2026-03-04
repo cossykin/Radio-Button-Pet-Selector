@@ -6,10 +6,10 @@ public class RadioButtonPetApp extends JFrame implements ActionListener {
 
     // Radio buttons
     private final JRadioButton birdButton;
-    private JRadioButton catButton;
-    private JRadioButton dogButton;
-    private JRadioButton rabbitButton;
-    private JRadioButton pigButton;
+    private final JRadioButton catButton;
+    private final JRadioButton dogButton;
+    private final JRadioButton rabbitButton;
+    private final JRadioButton pigButton;
 
     // Image label
     private JLabel imageLabel;
@@ -22,9 +22,7 @@ public class RadioButtonPetApp extends JFrame implements ActionListener {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-        // =============================
         // LEFT PANEL - RADIO BUTTONS
-        // =============================
         JPanel radioPanel = new JPanel(new GridLayout(5, 1));
         radioPanel.setBorder(BorderFactory.createTitledBorder("Select a Pet"));
 
@@ -48,9 +46,8 @@ public class RadioButtonPetApp extends JFrame implements ActionListener {
         radioPanel.add(rabbitButton);
         radioPanel.add(pigButton);
 
-        // =============================
         // RIGHT PANEL - IMAGE DISPLAY
-        // =============================
+        
         imageLabel = new JLabel();
         imageLabel.setHorizontalAlignment(JLabel.CENTER);
 
@@ -69,9 +66,7 @@ public class RadioButtonPetApp extends JFrame implements ActionListener {
         pigButton.addActionListener(this);
     }
 
-    // =============================
     // METHOD TO LOAD & SCALE IMAGE
-    // =============================
     private void setPetImage(String imageName) {
 
         java.net.URL imgURL = getClass().getResource("/images/" + imageName);
@@ -87,9 +82,7 @@ public class RadioButtonPetApp extends JFrame implements ActionListener {
         }
     }
 
-    // =============================
     // ACTION PERFORMED (Using isSelected)
-    // =============================
     @Override
     public void actionPerformed(ActionEvent e) {
 
@@ -115,13 +108,12 @@ public class RadioButtonPetApp extends JFrame implements ActionListener {
         }
     }
 
-    // =============================
     // MAIN METHOD
-    // =============================
     public static void main(String[] args) {
 
         EventQueue.invokeLater(() ->
                 new RadioButtonPetApp().setVisible(true)
         );
     }
+
 }
